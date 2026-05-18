@@ -1,0 +1,61 @@
+# csv-cleaner rules configuration
+# Each column can have its own set of cleaning rules.
+
+columns:
+
+  id:
+    type: integer
+    required: true
+    unique: true
+
+  first_name:
+    type: string
+    required: true
+    fix_case: title          # title | upper | lower | none
+
+  last_name:
+    type: string
+    required: true
+    fix_case: title
+
+  email:
+    type: email
+    required: false
+    strip_whitespace: true
+
+  department:
+    type: string
+    required: false
+    fix_case: title
+    strip_whitespace: true
+    null_values: ["N/A", "n/a", "none", "null", "-"]   # treat these as missing
+
+  salary:
+    type: float
+    required: false
+    min_value: 1000
+    max_value: 100000
+    strip_chars: "$,. "      # characters to strip before parsing
+
+  hire_date:
+    type: date
+    required: false
+    # All formats the cleaner will try to parse (in order)
+    date_formats:
+      - "%Y-%m-%d"
+      - "%d/%m/%Y"
+      - "%m-%d-%Y"
+      - "%d.%m.%Y"
+      - "%Y/%m/%d"
+    output_format: "%Y-%m-%d"   # normalised output format
+
+  city:
+    type: string
+    required: false
+    fix_case: title
+
+  age:
+    type: integer
+    required: false
+    min_value: 16
+    max_value: 100
